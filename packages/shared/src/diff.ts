@@ -27,9 +27,5 @@ export function diffStates(prev: GameState | undefined, next: GameState): Diff {
 }
 
 export function isMaterial(diff: Diff): boolean {
-  return (
-    diff.scoreChanged ||
-    diff.statusChanged ||
-    (diff.periodChanged && diff.periodChanged !== diff.scoreChanged)
-  );
+  return diff.scoreChanged || diff.statusChanged || diff.periodChanged;
 }
